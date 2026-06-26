@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>食安智链 EcoGuardian｜Digital Food Passport</title>
+<style>
+:root{
+  --green:#18a058;
+  --deep:#0b3d2e;
+  --soft:#eaf8f0;
+  --mint:#f6fffa;
+  --gold:#f6b73c;
+  --red:#e85d5d;
+  --blue:#4e8df5;
+  --text:#17352b;
+  --gray:#6d7c75;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+  background:linear-gradient(180deg,#eaf8f0 0%,#ffffff 42%,#f6fffa 100%);
+  color:var(--text);
+}
+.hero{
+  padding:34px 20px 28px;
+  background:radial-gradient(circle at top left,#b8f5d0 0,#eaf8f0 35%,#fff 100%);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.badge{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--green);
+  font-weight:700;
+  box-shadow:0 8px 24px rgba(24,160,88,.13);
+  font-size:13px;
+}
+h1{margin:16px 0 6px;font-size:28px;color:var(--deep)}
+.subtitle{font-size:14px;color:var(--gray);line-height:1.7;margin:0 auto;max-width:680px}
+.strawberry{
+  width:86px;height:86px;margin:22px auto 8px;border-radius:28px;
+  background:linear-gradient(145deg,#ff5c78,#d91f48);
+  display:flex;align-items:center;justify-content:center;font-size:46px;
+  box-shadow:0 18px 38px rgba(217,31,72,.23);
+}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 46px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.card{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(24,160,88,.14);
+  border-radius:22px;
+  box-shadow:0 12px 32px rgba(13,69,48,.08);
+  padding:18px;
+  margin-bottom:16px;
+}
+.card h2{font-size:18px;margin:0 0 14px;color:var(--deep)}
+.passport{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.item{
+  border-radius:16px;background:var(--mint);padding:12px;border:1px solid #d8f2e4;
+}
+.item .k{font-size:12px;color:var(--gray);margin-bottom:5px}
+.item .v{font-size:15px;font-weight:700;color:var(--deep)}
+.scorebox{text-align:center;padding:8px 0 4px}
+.circle{
+  width:154px;height:154px;border-radius:50%;margin:4px auto 12px;
+  background:conic-gradient(var(--green) 0 342deg,#e7eee9 342deg 360deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 14px #fff,0 10px 22px rgba(24,160,88,.16);
+}
+.circle span{font-size:42px;font-weight:900;color:var(--deep)}
+.tagline{font-weight:800;color:var(--green);font-size:16px}
+.timeline{position:relative;padding-left:18px}
+.timeline:before{content:"";position:absolute;left:4px;top:4px;bottom:8px;width:3px;border-radius:3px;background:#cdebd9}
+.step{position:relative;margin:0 0 16px;padding-left:12px}
+.step:before{content:"";position:absolute;left:-18px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #e4f7ec}
+.step b{display:block;font-size:15px;color:var(--deep)}
+.step span{display:block;font-size:13px;color:var(--gray);line-height:1.55;margin-top:3px}
+.alert{
+  background:linear-gradient(135deg,#fff8e7,#fff);
+  border:1px solid #ffe2a5;
+}
+.alert h2{color:#815100}
+.airow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.aicell{background:#fff;border:1px solid #e8efe9;border-radius:15px;padding:12px;text-align:center}
+.aicell .num{font-size:20px;font-weight:900;color:var(--green)}
+.aicell .txt{font-size:12px;color:var(--gray);margin-top:3px}
+.graph{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.node{padding:9px 12px;border-radius:999px;background:#eef8ff;color:#24518f;font-size:13px;font-weight:700;border:1px solid #d5e8ff}
+.arrow{color:#8aa3bd;font-weight:900}
+.chain{
+  display:grid;grid-template-columns:1fr;gap:8px;
+}
+.block{
+  display:flex;align-items:center;gap:10px;background:#f7fbf8;border:1px solid #dceee3;border-radius:14px;padding:10px;
+  font-size:13px;color:var(--gray);
+}
+.hash{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#315f4a;font-size:12px;word-break:break-all}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+button{
+  border:0;border-radius:14px;padding:12px 10px;background:var(--green);color:#fff;font-weight:800;
+  box-shadow:0 8px 18px rgba(24,160,88,.18);cursor:pointer;
+}
+button.secondary{background:#fff;color:var(--green);border:1px solid #cdebd9;box-shadow:none}
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-content{max-width:520px;width:100%;background:#fff;border-radius:24px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.modal h3{margin:0 0 10px;color:var(--deep)}
+.modal p{line-height:1.75;color:var(--gray);font-size:14px}
+.close{float:right;background:#eef8f2;color:var(--green);width:34px;height:34px;padding:0;border-radius:50%}
+.footer{text-align:center;color:#8aa096;font-size:12px;padding:20px}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .passport{grid-template-columns:1fr}
+  .airow{grid-template-columns:1fr}
+  h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="badge">🍃 食安智链 EcoGuardian · 扫码体验版</div>
+  <div class="strawberry">🍓</div>
+  <h1>Digital Food Passport</h1>
+  <p class="subtitle">一盒草莓的数字食品护照：产地、冷链、检测、区块链存证、AI安全评分与健康建议一屏可查。</p>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+    <section>
+      <div class="card">
+        <h2>🍓 草莓 #SD-2026-058291</h2>
+        <div class="passport">
+          <div class="item"><div class="k">产地</div><div class="v">山东烟台有机草莓基地</div></div>
+          <div class="item"><div class="k">运输</div><div class="v">冷链 2–4℃ 全程达标</div></div>
+          <div class="item"><div class="k">检测</div><div class="v">农残合格 · 重金属合格</div></div>
+          <div class="item"><div class="k">营养</div><div class="v">维C 58mg · 膳食纤维 2.0g</div></div>
+          <div class="item"><div class="k">碳足迹</div><div class="v">0.12kg CO₂ / 盒</div></div>
+          <div class="item"><div class="k">用户评价</div><div class="v">4.8/5.0 · 1236条</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🚚 全链条溯源时间轴</h2>
+        <div class="timeline">
+          <div class="step"><b>种植｜土壤与农药使用监测</b><span>土壤湿度、温度、施肥记录自动采集，异常数据进入风险模型。</span></div>
+          <div class="step"><b>采摘｜批次绑定</b><span>本批次共 3,421 盒，一物一码生成数字身份。</span></div>
+          <div class="step"><b>运输｜冷链追踪</b><span>车辆温度曲线稳定在 2–4℃，未出现断链风险。</span></div>
+          <div class="step"><b>入库｜检测报告上链</b><span>农药残留、重金属、微生物检测均合格，哈希存证已验证。</span></div>
+          <div class="step"><b>销售｜消费者扫码</b><span>扫码即可查看食品安全报告、AI评分与个性化健康建议。</span></div>
+        </div>
+      </div>
+
+      <div class="card alert">
+        <h2>🤖 AI + 知识图谱：3秒定位问题根源</h2>
+        <div class="graph">
+          <span class="node">消费者投诉</span><span class="arrow">→</span>
+          <span class="node">同批次3,421盒</span><span class="arrow">→</span>
+          <span class="node">共同冷库A</span><span class="arrow">→</span>
+          <span class="node">运输温度异常</span><span class="arrow">→</span>
+          <span class="node">自动召回</span>
+        </div>
+        <p style="font-size:13px;color:#755b2b;line-height:1.7;margin:10px 0 0;">本页面为正常批次示例。若出现异常，平台可自动关联批次、供应商、冷链车辆和检测报告，实现快速定位与召回。</p>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card scorebox">
+        <h2>AI综合安全评分</h2>
+        <div class="circle"><span>95</span></div>
+        <div class="tagline">安全等级：优秀</div>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">冷链达标、检测合格、区块链存证一致，建议放心食用。</p>
+      </div>
+
+      <div class="card">
+        <h2>📊 智能验证结果</h2>
+        <div class="airow">
+          <div class="aicell"><div class="num">0</div><div class="txt">异常记录</div></div>
+          <div class="aicell"><div class="num">3s</div><div class="txt">追溯响应</div></div>
+          <div class="aicell"><div class="num">100%</div><div class="txt">链上校验</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔗 区块链存证</h2>
+        <div class="chain">
+          <div class="block">✅ 种植记录哈希<br><span class="hash">0x8fa2...c91e</span></div>
+          <div class="block">✅ 检测报告哈希<br><span class="hash">0x39bd...71af</span></div>
+          <div class="block">✅ 冷链记录哈希<br><span class="hash">0xe13c...a482</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🥗 健康推荐</h2>
+        <p style="font-size:14px;line-height:1.8;color:var(--gray);margin-top:0;">根据食品营养信息，AI建议：可作为早餐水果或课间补充；糖尿病患者需控制摄入量，建议搭配低GI主食。</p>
+        <div class="buttons">
+          <button onclick="openModal('report')">查看检测报告</button>
+          <button class="secondary" onclick="openModal('chain')">查看链上验证</button>
+          <button class="secondary" onclick="openModal('route')">查看运输轨迹</button>
+          <button onclick="openModal('risk')">AI风险分析</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+  </div>
+</div>
+
+<div class="footer">食安智链 EcoGuardian｜AI + 知识图谱 + 区块链 赋能生态农业与食品安全智能监管平台</div>
+
+<script>
+const data={
+  report:["检测报告","本批次草莓农药残留、重金属、微生物检测均合格。报告编号：TEST-2026-058291。平台已将检测报告摘要写入区块链，消费者扫码即可验证数据一致性。"],
+  chain:["区块链验证","当前产品的种植记录、检测报告、冷链温度记录均已完成哈希校验。链上数据与平台展示信息一致，未发现篡改风险。"],
+  route:["运输轨迹","冷链车辆从山东烟台基地出发，经区域仓储中心进入上海门店。运输温度稳定在2–4℃，无断链记录。"],
+  risk:["AI风险分析","AI综合分析产地环境、检测结果、冷链温度、同批次投诉与历史风险数据，判断该批次风险等级为低风险，安全评分95分。"]
+};
+function openModal(type){
+  document.getElementById("modal-title").innerText=data[type][0];
+  document.getElementById("modal-text").innerText=data[type][1];
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+</script>
+</body>
+</html>
